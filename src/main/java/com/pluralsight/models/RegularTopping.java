@@ -6,7 +6,7 @@ public class RegularTopping extends Topping {
         super(name, extra);
     }
 
-    //regular toppings are included in the sandwaich, even extra so the price is 0
+    //regular toppings are included in the sandwich, even extra so the price is 0
     @Override
     public double getBasePrice() {
         return 0;
