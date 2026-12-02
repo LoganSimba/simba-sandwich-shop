@@ -87,5 +87,26 @@ public class AddSandwichScreen {
         }
     }
 
+    //method to build a sandwich
+    public Sandwich buildSandwich() {
+        System.out.println("\n===== Build Your Sandwich =====");//print a message to let user know
+
+        String bread = chooseBread();//store the choice of user in the string by calling the method to choose bread
+        int size = chooseSize();//call the method to choose size and store it in a variable
+        Sandwich sandwich = new Sandwich(size, bread);//create the sandwich
+
+        addToppings(sandwich, "Meat", MEATS);//ask user what type of meat
+        addToppings(sandwich, "Cheese", CHEESES);//ask user what type of cheese
+        addToppings(sandwich, "Topping", REGULAR_TOPPINGS);//ask user for toppings they want
+        addToppings(sandwich, "Sauce", SAUCES);//ask user for what sauce they want
+        addToppings(sandwich, "Side", SIDES);//ask user for what sides they want
+
+        //call input helper to validate the user answer if they want their sandwich tasted or not
+        sandwich.setToasted(InputHelper.readYesNo("Would you like it toasted? (y/n): "));
+        //print the a message to let the user know their sandwich description
+        System.out.println("\nAdded: " + sandwich.getDescription());
+        return sandwich;//return the sandwich
+    }
+
 
 }
