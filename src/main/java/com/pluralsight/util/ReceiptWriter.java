@@ -14,14 +14,14 @@ public class ReceiptWriter {
 
     //method to save receipt
     public boolean saveReceipt(Order order) {
-        // make sure the receipts folder exists
-        File folder = new File(RECEIPTS_FOLDER);//initialize the folder
+        //create the file, if it doesnt exist create already create it
+        File folder = new File(RECEIPTS_FOLDER);//initialize the new folder
         if (!folder.exists()) {//check if the folder does not exist, if it doesnt exist create one
-            folder.mkdirs();
+            folder.mkdirs();//create the folder in the directory
         }
         //store the file name by calling the method that will generate the file name as a date in a variable
         String fileName = buildFileName(order);
-        File file = new File(folder, fileName);//create the new File with the desired Filename
+        File file = new File(folder, fileName);//a pointer to the Filename for path
 
         //try catch block to write to the file
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
