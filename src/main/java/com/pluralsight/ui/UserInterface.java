@@ -48,7 +48,7 @@ public class UserInterface {
                     processAddSandwich();
                     break;
                 case 2:
-                    // processAddDrink();   (Part 2)
+                    processAddDrink();
                     break;
                 case 3:
                     // processAddChips();   (Part 2)
@@ -84,5 +84,28 @@ public class UserInterface {
     private void processAddSandwich() {
         Sandwich sandwich = addSandwichScreen.buildSandwich();
         currentOrder.addItem(sandwich);
+    }
+
+    private void processAddDrink() {
+        System.out.println("\nSelect drink size:");
+        String size = chooseFromMenu(Menu.DRINK_SIZES);
+
+        System.out.println("\nSelect flavor:");
+        String flavor = chooseFromMenu(Menu.DRINK_FLAVORS);
+
+        Drink drink = new Drink(size, flavor);
+        currentOrder.addItem(drink);
+        System.out.println("Added: " + drink.getDescription());
+    }
+
+    //method to choose from the menu
+    private String chooseFromMenu(String[] options) {
+        //iterate in the list of menu
+        for (int i = 0; i < options.length; i++) {
+            System.out.println((i + 1) + ") " + options[i]);//display in friendly ui format
+        }//input helper for validation input
+        int choice = InputHelper.readInt("Choice: ", 1, options.length);
+        return options[choice - 1];//handle the return with keeping up with index in the array
+
     }
 }
