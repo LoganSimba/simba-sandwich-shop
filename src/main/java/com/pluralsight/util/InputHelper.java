@@ -24,4 +24,20 @@ public class InputHelper {
         }
     }
 
+    //method that validates input
+    public static boolean readYesNo(String prompt) {
+        //while true, keep asking until the user types y or n
+        while (true) {
+            System.out.print(prompt);//prompt
+            String input = scanner.nextLine().trim();//store input in a variable
+            //check if the input is y or yes if so return true
+            if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes")) {
+                return true;//
+            }//check if the input is n or no if so return false
+            if (input.equalsIgnoreCase("n") || input.equalsIgnoreCase("no")) {
+                return false;
+            }
+            System.out.println("Please enter y or n.");//prompt the user for a valid input
+        }
+    }
 }
