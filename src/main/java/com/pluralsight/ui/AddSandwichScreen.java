@@ -35,4 +35,15 @@ public class AddSandwichScreen {
         int choice = InputHelper.readInt("Choice: ", 1, BREADS.length);
         return BREADS[choice - 1];//return the choice and account for index in the array by - 1
     }
+
+    //method to choose the size of the sandwich
+    private int chooseSize() {
+        System.out.println("\nSandwich size:");//prompt user for the sandwich size they want
+        for (int i = 0; i < SIZES.length; i++) {//iterate in the list
+            System.out.println((i + 1) + ") " + SIZES[i] + "\"");//display a message of whats in the array in the list
+        }
+        //call the input helper method for validation
+        int choice = InputHelper.readInt("Choice: ", 1, SIZES.length);
+        return SIZES[choice - 1];//return their choice and account for the index by -1
+    }
 }
