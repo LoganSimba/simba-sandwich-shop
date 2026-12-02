@@ -51,7 +51,7 @@ public class UserInterface {
                     processAddDrink();
                     break;
                 case 3:
-                    // processAddChips();   (Part 2)
+                    processAddChips();
                     break;
                 case 4:
                     // checkout             (Part 3)
@@ -85,16 +85,16 @@ public class UserInterface {
         Sandwich sandwich = addSandwichScreen.buildSandwich();
         currentOrder.addItem(sandwich);
     }
-
+    //method to add drink
     private void processAddDrink() {
-        System.out.println("\nSelect drink size:");
+        System.out.println("\nSelect drink size:");//prompt user for drink size
         String size = chooseFromMenu(Menu.DRINK_SIZES);
 
-        System.out.println("\nSelect flavor:");
-        String flavor = chooseFromMenu(Menu.DRINK_FLAVORS);
+        System.out.println("\nSelect flavor:");//prompt user for the flavor they want
+        String flavor = chooseFromMenu(Menu.DRINK_FLAVORS);//store use flavor by calling method to show available flavors
 
-        Drink drink = new Drink(size, flavor);
-        currentOrder.addItem(drink);
+        Drink drink = new Drink(size, flavor);//initialize the drink object
+        currentOrder.addItem(drink);//add the drink to the item
         System.out.println("Added: " + drink.getDescription());
     }
 
@@ -108,4 +108,14 @@ public class UserInterface {
         return options[choice - 1];//handle the return with keeping up with index in the array
 
     }
+    //method to add chips
+    private void processAddChips() {
+        System.out.println("\nSelect chip type:");//prompt user for which driink they want
+        String type = chooseFromMenu(Menu.CHIP_TYPES);//call method to display the drink menu
+
+        Chips chips = new Chips(type);//initialize chips
+        currentOrder.addItem(chips);//add chips to the item
+        System.out.println("Added: " + chips.getDescription());//print a message to let the user know
+    }
+
 }
