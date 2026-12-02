@@ -1,6 +1,6 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.models.Sandwich;
+import com.pluralsight.models.*;
 import com.pluralsight.util.InputHelper;
 
 public class AddSandwichScreen {
@@ -46,4 +46,46 @@ public class AddSandwichScreen {
         int choice = InputHelper.readInt("Choice: ", 1, SIZES.length);
         return SIZES[choice - 1];//return their choice and account for the index by -1
     }
+
+    //method to add toppings
+    private void addToppings(Sandwich sandwich, String category, String[] options) {
+        while (true) {//while true, keep asking until the user is done
+            System.out.println("\nAdd " + category + " (0 when done):");//display message
+            //iterateh throught the list and display message of whats in the list
+            for (int i = 0; i < options.length; i++) {
+                System.out.println((i + 1) + ") " + options[i]);
+            }
+            System.out.println("0) Done");
+            //call input helper for validating the user choice
+            int choice = InputHelper.readInt("Choice: ", 0, options.length);
+            if (choice == 0) {//if the choice is 0 , the user is done choosing, return
+                return;
+            }
+            //account for the index when the user was choosing
+            String name = options[choice - 1];
+            //call input helper to vaidate if the user wants extra
+            boolean extra = InputHelper.readYesNo("Extra " + name + "? (y/n): ");
+            sandwich.addTopping(createTopping(category, name, extra));//create the topping by calling the helper method
+            System.out.println(name + (extra ? " (extra)" : "") + " added.");//print a message
+        }
+
+    }
+
+    // Creates the right kind of Topping object for the category
+    private Topping createTopping(String category, String name, boolean extra) {
+        //check the category and create that object
+        if (category.equals("Meat")) {
+            return new Meat(name, extra);
+        } else if (category.equals("Cheese")) {
+            return new Cheese(name, extra);
+        } else if (category.equals("Sauce")) {
+            return new Side(name, extra);
+        } else if (category.equals("Side")) {
+            return new Sauce(name, extra);
+        } else {
+            return new RegularTopping(name, extra);
+        }
+    }
+
+
 }
