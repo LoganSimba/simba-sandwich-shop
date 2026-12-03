@@ -1,21 +1,22 @@
-# Simba Sandwich Shop
+# Simba Sandwich Shop 
 
 A Java command-line point-of-sale (POS) application for **DELI-cious**, a custom sandwich shop.
-Customers can build custom sandwiches, order signature sandwiches, add drinks and chips,
-review their order, and get a receipt saved to a file.
+Until now, the shop took every order on paper. This app automates the ordering process:
+customers build custom sandwiches or pick a signature sandwich, add drinks and chips,
+review their order, and receive a receipt saved to a file.
 
-Built as Capstone 2 for the Pluralsight Java program, with a focus on Object-Oriented Design.
+Built as Capstone 2 for the Pluralsight Java program, with a focus on Object-Oriented Analysis and Design.
 
 ## Features
 
 - **Build your own sandwich:** choose bread, size (4", 8", 12"), meats, cheeses, toppings, sauces, sides, and toasting
 - **Extra toppings:** add extra of any topping (extra meat and cheese cost more by size)
-- **Signature sandwiches (bonus):** order a BLT or Philly Cheese Steak, then add or remove toppings
+- **Signature sandwiches (bonus):** order a BLT or Philly Cheese Steak, then customize it by adding or removing toppings or changing toasting
 - **Drinks and chips:** choose drink size and flavor, and chip type
-- **Order summary:** the current order and running total are shown on the order screen
-- **Checkout:** review the full order and total, then confirm or cancel
-- **Receipts:** each confirmed order is saved as its own file named by date and time (`yyyyMMdd-HHmmss.txt`)
-- **Input validation:** invalid input shows a message instead of crashing the app
+- **Order summary:** the current order and running total are shown on the order screen, newest item last
+- **Checkout:** review every item, its toppings, and the total before confirming
+- **Receipts:** each confirmed order is saved as its own text file, named by the date and time it was placed
+- **Input validation:** letters, blank input, or out-of-range numbers show a message instead of crashing the app
 
 ## How to Run
 
@@ -27,23 +28,64 @@ Built as Capstone 2 for the Pluralsight Java program, with a focus on Object-Ori
    ```
 2. Open the project in IntelliJ.
 3. Run the `main` method in `com.pluralsight.RunApplication`.
-4. Follow the menus. Receipts are saved in `src/main/resources/receipts/`.
+4. Follow the menus. Receipts are saved in `src/main/resources/receipts/`
+   (the folder is created automatically if it doesn't exist).
 
-## Screens
+## How an Order Works
+
+1. **Home screen:** choose `1) New Order` (or `0) Exit`).
+2. **Order screen:** add as many sandwiches, drinks, and chips as you like.
+3. **Add Sandwich:** build your own step by step, or choose a signature sandwich and customize it.
+4. **Checkout:** review the order. `Confirm` saves the receipt, and `Cancel` discards the order.
+5. You return to the home screen, ready for the next customer.
 
 | Screen | Options |
 |---|---|
 | Home | 1) New Order, 0) Exit |
 | Order | 1) Add Sandwich, 2) Add Drink, 3) Add Chips, 4) Checkout, 0) Cancel Order |
-| Add Sandwich | Build your own, or pick a signature sandwich and customize it |
-| Checkout | Shows order details and total, 1) Confirm, 0) Cancel |
+| Add Sandwich | 1) Build your own, 2) Signature sandwich |
+| Checkout | 1) Confirm, 0) Cancel |
 
-## Screenshots
+An order can have zero sandwiches, but it can't be empty: it needs at least chips or a drink.
 
-![Home Screen](images/home-screen.png)
-![Build a Sandwich](images/build-sandwich.png)
-![Checkout](images/checkout.png)
-![Receipt](images/receipt.png)
+## Menu and Prices
+
+| Item | 4" | 8" | 12" |
+|---|---|---|---|
+| Bread (white, wheat, rye, wrap) | $5.50 | $7.00 | $8.50 |
+| Meat | $1.00 | $2.00 | $3.00 |
+| Extra meat | $0.50 | $1.00 | $1.50 |
+| Cheese | $0.75 | $1.50 | $2.25 |
+| Extra cheese | $0.30 | $0.60 | $0.90 |
+| Regular toppings, sauces, sides | Included | Included | Included |
+
+| Other | Small | Medium | Large |
+|---|---|---|---|
+| Drink | $2.00 | $2.50 | $3.00 |
+| Chips | $1.50 | | |
+
+**Signature sandwiches**
+- **BLT:** 8" white, bacon, cheddar, lettuce, tomato, ranch, toasted
+- **Philly Cheese Steak:** 8" white, steak, American cheese, peppers, mayo, toasted
+
+## Sample Receipt
+
+Saved as `src/main/resources/receipts/20261203-145612.txt`:
+
+```
+========== DELI-cious ==========
+Order placed: 12/03/2026 02:56 PM
+--------------------------------
+8" Wheat Sandwich (Toasted) - $11.50
+    Toppings: Bacon (extra), Cheddar, Lettuce, Mayo
+BLT: 8" White Sandwich (Toasted) - $10.25
+    Toppings: Bacon, Cheddar, Lettuce, Tomatoes, Ranch
+Medium Cola Drink - $2.50
+BBQ Chips - $1.50
+--------------------------------
+TOTAL: $25.75
+================================
+```
 
 ## Class Diagram
 
@@ -61,12 +103,17 @@ com.pluralsight.ui       UserInterface, AddSandwichScreen, Menu
 com.pluralsight.util     ReceiptWriter, InputHelper
 ```
 
+- **models:** what things are (sandwiches, toppings, orders) and how prices are calculated
+- **ui:** the menus and questions the user sees
+- **util:** shared tools for saving receipts and reading input safely
+
 ## OOP Highlights
 
 - **Interface:** `Sandwich`, `Drink`, and `Chips` implement `OrderItem`, so `Order` keeps them in one list and totals them the same way.
+- **Abstract classes:** `Topping`, `PremiumTopping`, and `SignatureSandwich` can't be created directly. They define shared behavior for their subclasses.
 - **Inheritance:** `Topping` → `PremiumTopping` → `Meat` / `Cheese`, and `Sandwich` → `SignatureSandwich` → `BLT` / `PhillyCheeseSteak`.
-- **Polymorphism:** each topping calculates its own price with `getBasePrice()`.
-- **Encapsulation:** fields are private, and prices are set once through constructors.
+- **Polymorphism:** each topping calculates its own price with `getBasePrice()`, and each order item with `getPrice()`.
+- **Encapsulation:** fields are private, prices are set once through constructors, and helper methods are private.
 
 ## Interesting Code: Topping Pricing
 
@@ -88,6 +135,20 @@ public double getPrice() {
 ```
 
 Regular toppings, sauces, and sides return 0. Meats and cheeses add their extra charge when `extra` is true.
+One loop prices every topping correctly, without a separate if/else for each topping and size.
+
+## How It Was Built
+
+- Designed the class diagram first, then built the app from the bottom up: toppings, order items, order, utilities, and screens.
+- Each feature was developed on its own Git branch (for example `feature/toppings`, `feature/ui-screens`, `feature/signature-sandwiches`) and merged into `master` when it worked.
+- Work was planned with user stories on a GitHub project board.
+
+## Future Improvements
+
+- Remove an item from the order before checkout
+- More signature sandwiches
+- Save menu items and prices in a file instead of in code
+- Unit tests for pricing
 
 ## Author
 
