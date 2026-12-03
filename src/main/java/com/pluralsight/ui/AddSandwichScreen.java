@@ -160,4 +160,30 @@ public class AddSandwichScreen {
     }
 
 
+    //method to choose a signature sandwich and optionally customize it
+    public Sandwich chooseSignatureSandwich() {
+        System.out.println("\nSignature sandwiches:");//display the signature options
+        System.out.println("1) BLT");
+        System.out.println("2) Philly Cheese Steak");
+        //call input helper to validate the choice
+        int choice = InputHelper.readInt("Choice: ", 1, 2);
+
+        Sandwich sandwich;//a BLT or Philly is still a Sandwich
+        if (choice == 1) {
+            sandwich = new BLT();//create a BLT with its default toppings
+        } else {
+            sandwich = new PhillyCheeseSteak();//create a Philly with its default toppings
+        }
+
+        System.out.println("\n" + sandwich.getDescription());//show what comes on it
+        //ask if the user wants to change anything
+        if (InputHelper.readYesNo("Would you like to customize it? (y/n): ")) {
+            customize(sandwich);
+        }
+
+        System.out.println("\nAdded: " + sandwich.getDescription());//show the final sandwich
+        return sandwich;//return the sandwich
+    }
+
+
 }

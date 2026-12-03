@@ -24,7 +24,7 @@ public class UserInterface {
                 currentOrder = new Order();
                 displayOrderScreen();
             } else {//else print a message to let the user know
-                System.out.println("Thanks for visiting DELI-cious. Goodbye!");
+                System.out.println("Thanks for visiting Simba Sandwich Shop. Goodbye!");
                 return;
             }
         }
@@ -82,11 +82,22 @@ public class UserInterface {
         System.out.printf("Total so far: $%.2f%n", currentOrder.getTotal());
     }
 
-    //method to add the sandwich
+    //method to ask which kind of sandwich, then add it to the order
     private void processAddSandwich() {
-        Sandwich sandwich = addSandwichScreen.buildSandwich();
-        currentOrder.addItem(sandwich);
+        System.out.println("\n1) Build your own");
+        System.out.println("2) Signature sandwich");
+        //call input helper to validate the choice
+        int choice = InputHelper.readInt("Choice: ", 1, 2);
+
+        Sandwich sandwich;//either kind is still a Sandwich
+        if (choice == 1) {
+            sandwich = addSandwichScreen.buildSandwich();//build from scratch
+        } else {
+            sandwich = addSandwichScreen.chooseSignatureSandwich();//pick a blt or Philly
+        }
+        currentOrder.addItem(sandwich);//add it to the order
     }
+
     //method to add drink
     private void processAddDrink() {
         System.out.println("\nSelect drink size:");//prompt user for drink size
