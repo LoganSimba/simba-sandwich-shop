@@ -115,6 +115,26 @@ public class AddSandwichScreen{
     }
 
 
+    //method to pick a category, then reuse the same topping menus as a custom sandwich
+    private void addToppingsByCategory(Sandwich sandwich) {
+        //print a message to ask user which topping they want
+        System.out.println("\n1) Meat  2) Cheese  3) Toppings  4) Sauce  5) Side");
+        //call input helper to validate the category
+        int category = InputHelper.readInt("Category: ", 1, 5);
+
+        if (category == 1) {//if user choice is one, call addTopping and pass it meat as a category
+            addToppings(sandwich, "Meat", Menu.MEATS);
+        } else if (category == 2) {//if user choice is one, call addTopping and pass i cheese as a category
+            addToppings(sandwich, "Cheese", Menu.CHEESES);
+        } else if (category == 3) {
+            addToppings(sandwich, "Topping", Menu.REGULAR_TOPPINGS);
+        } else if (category == 4) {
+            addToppings(sandwich, "Sauce", Menu.SAUCES);
+        } else {
+            addToppings(sandwich, "Side", Menu.SIDES);
+        }
+    }
+
 
 
 
