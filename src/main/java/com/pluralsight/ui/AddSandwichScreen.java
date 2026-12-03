@@ -90,4 +90,32 @@ public class AddSandwichScreen{
     }
 
 
+    //method to show the sandwich's toppings and remove the one the user picks
+    private void removeTopping(Sandwich sandwich) {
+        if (sandwich.getToppings().isEmpty()) {//nothing to remove
+            System.out.println("No toppings to remove.");
+            return;
+        }
+
+        System.out.println("\nRemove which topping? (0 to cancel)");
+        //display the current toppings as a numbered list
+        for (int i = 0; i < sandwich.getToppings().size(); i++) {
+            System.out.println((i + 1) + ") " + sandwich.getToppings().get(i));
+        }
+        //call input helper to validate the choice
+        int choice = InputHelper.readInt("Choice: ", 0, sandwich.getToppings().size());
+        if (choice == 0) {//user changed their mind
+            return;
+        }
+
+        //get the name of the chosen topping and remove it from the sandwich
+        String name = sandwich.getToppings().get(choice - 1).getName();
+        sandwich.removeTopping(name);
+        System.out.println(name + " removed.");
+    }
+
+
+
+
+
 }
