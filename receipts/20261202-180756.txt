@@ -1,0 +1,10 @@
+========== SIMBA-SANDWICH ==========
+Order placed: 12/02/2026 06:07 PM
+--------------------------------
+4" White Sandwich (Toasted) - $8.75
+    Toppings: Steak (extra), Bacon, American, Lettuce, Onions, Tomatoes, Pickles, Mayo, Ketchup
+Medium Lemonade Drink - $2.50
+Salt & Vinegar Chips - $1.50
+--------------------------------
+TOTAL: $12.75
+================================

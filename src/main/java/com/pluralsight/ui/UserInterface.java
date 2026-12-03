@@ -54,7 +54,9 @@ public class UserInterface {
                     processAddChips();
                     break;
                 case 4:
-                    // checkout             (Part 3)
+                    if (processCheckout()) {
+                        return;   // if the order finished, leave the order screen, back to home
+                    }
                     break;
                 case 0:
                     if (InputHelper.readYesNo("Cancel this order? (y/n): ")) {
@@ -117,5 +119,30 @@ public class UserInterface {
         currentOrder.addItem(chips);//add chips to the item
         System.out.println("Added: " + chips.getDescription());//print a message to let the user know
     }
+    //method to checkout
+    private boolean processCheckout() {
+        if (!currentOrder.isValid()) {//isValid checks if its not empty, which means if its not valid is empty
+            System.out.println("\nYour order is empty. Add a sandwich, drink or chips first.");//print a message
+            return false;
+        }
+
+        System.out.println("\n===== Checkout =====");//message to let user know
+        System.out.println(currentOrder.getReceiptText());//print the receipt
+        System.out.println("1) Confirm");//use prompts to have user confirm or cancel order
+        System.out.println("0) Cancel");
+        //call inputhandler to valdate the use choice and store it in a variable
+        int choice = InputHelper.readInt("Choice: ", 0, 1);
+        if (choice == 1) {//if use choice is 1, place the order
+            currentOrder.placeOrder();
+            if (receiptWriter.saveReceipt(currentOrder)) {
+                System.out.println("Order confirmed! Receipt saved.");
+            }
+        } else {//if user choice is 0, print a message to cancel order and make the current order null
+            System.out.println("Order cancelled.");
+        }
+        currentOrder = null;//make the current order null if user choice is 0
+        return true;
+    }
+
 
 }
