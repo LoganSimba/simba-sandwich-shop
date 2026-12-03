@@ -1,4 +1,4 @@
-# Simba Sandwich Shop 
+# Simba Sandwich Shop – DELI-cious POS
 
 A Java command-line point-of-sale (POS) application for **DELI-cious**, a custom sandwich shop.
 Until now, the shop took every order on paper. This app automates the ordering process:
@@ -89,7 +89,206 @@ TOTAL: $25.75
 
 ## Class Diagram
 
-![UML Class Diagram](images/deli-class-diagram.png)
+A PNG export of this diagram is also saved in the `images` folder.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class RunApplication {
+        +main(String[] args)$
+    }
+
+    class UserInterface {
+        -Order currentOrder
+        -AddSandwichScreen addSandwichScreen
+        -ReceiptWriter receiptWriter
+        +displayHomeScreen()
+        -displayOrderScreen()
+        -showCurrentOrder()
+        -processAddSandwich()
+        -processAddDrink()
+        -processAddChips()
+        -processCheckout() boolean
+        -chooseFromMenu(String[] options) String
+    }
+
+    class AddSandwichScreen {
+        +buildSandwich() Sandwich
+        +chooseSignatureSandwich() Sandwich
+        -chooseBread() String
+        -chooseSize() int
+        -addToppings(Sandwich s, String category, String[] options)
+        -createTopping(String category, String name, boolean extra) Topping
+        -customize(Sandwich s)
+        -addToppingsByCategory(Sandwich s)
+        -removeTopping(Sandwich s)
+    }
+
+    class Menu {
+        +String[] BREADS$
+        +int[] SIZES$
+        +String[] MEATS$
+        +String[] CHEESES$
+        +String[] REGULAR_TOPPINGS$
+        +String[] SAUCES$
+        +String[] SIDES$
+        +String[] DRINK_SIZES$
+        +String[] DRINK_FLAVORS$
+        +String[] CHIP_TYPES$
+    }
+
+    class InputHelper {
+        -Scanner scanner$
+        +readInt(String prompt, int min, int max)$ int
+        +readYesNo(String prompt)$ boolean
+    }
+
+    class ReceiptWriter {
+        -String RECEIPTS_FOLDER$
+        +saveReceipt(Order order) boolean
+        -buildFileName(Order order) String
+    }
+
+    class Order {
+        -LocalDateTime orderTime
+        -ArrayList~OrderItem~ items
+        +addItem(OrderItem item)
+        +getItems() ArrayList~OrderItem~
+        +isEmpty() boolean
+        +isValid() boolean
+        +getOrderTime() LocalDateTime
+        +placeOrder()
+        +getTotal() double
+        +getReceiptText() String
+    }
+
+    class OrderItem {
+        <<interface>>
+        +getPrice() double
+        +getDescription() String
+    }
+
+    class Sandwich {
+        -int size
+        -String bread
+        -boolean toasted
+        -ArrayList~Topping~ toppings
+        +addTopping(Topping topping)
+        +removeTopping(String name) boolean
+        +getToppings() ArrayList~Topping~
+        +getSize() int
+        +getBread() String
+        +isToasted() boolean
+        +setToasted(boolean toasted)
+        +getBreadPrice() double
+        +getMultiplier() int
+        +getPrice() double
+        +getDescription() String
+    }
+
+    class SignatureSandwich {
+        <<abstract>>
+        -String signatureName
+        +getSignatureName() String
+        +getDescription() String
+    }
+
+    class BLT {
+        +BLT()
+    }
+
+    class PhillyCheeseSteak {
+        +PhillyCheeseSteak()
+    }
+
+    class Drink {
+        -String size
+        -String flavor
+        +getSize() String
+        +getFlavor() String
+        +getPrice() double
+        +getDescription() String
+    }
+
+    class Chips {
+        -double PRICE$
+        -String type
+        +getType() String
+        +getPrice() double
+        +getDescription() String
+    }
+
+    class Topping {
+        <<abstract>>
+        -String name
+        -boolean extra
+        +getName() String
+        +isExtra() boolean
+        +setExtra(boolean extra)
+        +getBasePrice()* double
+        +toString() String
+    }
+
+    class PremiumTopping {
+        <<abstract>>
+        -double basePrice
+        -double extraPrice
+        +getBasePrice() double
+    }
+
+    class Meat {
+        -double BASE_PRICE$
+        -double EXTRA_PRICE$
+        +Meat(String name, boolean extra)
+    }
+
+    class Cheese {
+        -double BASE_PRICE$
+        -double EXTRA_PRICE$
+        +Cheese(String name, boolean extra)
+    }
+
+    class RegularTopping {
+        +getBasePrice() double
+    }
+
+    class Sauce {
+        +getBasePrice() double
+    }
+
+    class Side {
+        +getBasePrice() double
+    }
+
+    RunApplication --> UserInterface : starts
+    UserInterface --> Order : manages
+    UserInterface --> AddSandwichScreen : uses
+    UserInterface --> ReceiptWriter : uses
+    UserInterface ..> Menu
+    UserInterface ..> InputHelper
+    AddSandwichScreen ..> Menu
+    AddSandwichScreen ..> InputHelper
+    AddSandwichScreen ..> Sandwich : creates
+    ReceiptWriter ..> Order : writes
+
+    Order o-- "0..*" OrderItem : contains
+    OrderItem <|.. Sandwich
+    OrderItem <|.. Drink
+    OrderItem <|.. Chips
+
+    Sandwich <|-- SignatureSandwich
+    SignatureSandwich <|-- BLT
+    SignatureSandwich <|-- PhillyCheeseSteak
+    Sandwich *-- "0..*" Topping : has
+
+    Topping <|-- PremiumTopping
+    Topping <|-- RegularTopping
+    Topping <|-- Sauce
+    Topping <|-- Side
+    PremiumTopping <|-- Meat
+    PremiumTopping <|-- Cheese
+```
 
 ## Project Structure
 
