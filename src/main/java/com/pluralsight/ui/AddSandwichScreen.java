@@ -4,7 +4,7 @@ import com.pluralsight.models.*;
 import com.pluralsight.util.InputHelper;
 
 
-public class AddSandwichScreen{
+public class AddSandwichScreen {
 
     //method to choose the bread of the sandwich
     private String chooseBread() {
@@ -136,6 +136,28 @@ public class AddSandwichScreen{
     }
 
 
+    //method to add or remove toppings on an existing sandwich
+    private void customize(Sandwich sandwich) {
+        while (true) {//keep showing the menu until the user is done
+            System.out.println("\nCurrent: " + sandwich.getDescription());//show the sandwich and its price
+            System.out.println("1) Add toppings");
+            System.out.println("2) Remove a topping");
+            System.out.println("3) Change toasted");
+            System.out.println("0) Done");
+            //call input helper to validate the choice
+            int choice = InputHelper.readInt("Choice: ", 0, 3);
+
+            if (choice == 0) {//if user choise is 0, return
+                return;
+            } else if (choice == 1) {
+                addToppingsByCategory(sandwich);//add new toppings
+            } else if (choice == 2) {
+                removeTopping(sandwich);//remove a topping
+            } else {
+                sandwich.setToasted(InputHelper.readYesNo("Toasted? (y/n): "));//change toasted
+            }
+        }
+    }
 
 
 }
