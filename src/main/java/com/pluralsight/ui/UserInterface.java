@@ -87,22 +87,24 @@ public class UserInterface {
         System.out.printf("Total so far: $%.2f%n", currentOrder.getTotal());
     }
 
-    //method to ask which kind of sandwich, then add it to the order
+    //method to ask which sandwich, then add it to the order
     private void processAddSandwich() {
         System.out.println("\n1) Build your own");
-        System.out.println("2) Signature sandwich");
+        System.out.printf("2) BLT - $%.2f%n", new BLT().getPrice());
+        System.out.printf("3) Philly Cheese Steak - $%.2f%n", new PhillyCheeseSteak().getPrice());
         //call input helper to validate the choice
-        int choice = InputHelper.readInt("Choice: ", 1, 2);
+        int choice = InputHelper.readInt("Choice: ", 1, 3);
 
-        Sandwich sandwich;//either kind is still a Sandwich
+        Sandwich sandwich;//any choice is still a Sandwich
         if (choice == 1) {
             sandwich = addSandwichScreen.buildSandwich();//build from scratch
+        } else if (choice == 2) {
+            sandwich = addSandwichScreen.addSignatureSandwich(new BLT());
         } else {
-            sandwich = addSandwichScreen.chooseSignatureSandwich();//pick a blt or Philly
+            sandwich = addSandwichScreen.addSignatureSandwich(new PhillyCheeseSteak());
         }
         currentOrder.addItem(sandwich);//add it to the order
     }
-
     //method to add drink
     private void processAddDrink() {
         System.out.println("\nSelect drink size:");//prompt user for drink size
