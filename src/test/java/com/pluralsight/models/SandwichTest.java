@@ -58,7 +58,7 @@ class SandwichTest {
         sandwich.addTopping(new RegularTopping("Lettuce", false)); // 0
 
         // 7.00 + 3.00 + 1.50 = 11.50
-        assertEquals(11.50, sandwich.getPrice(), 0.001);
+        assertEquals(11.50, sandwich.getPrice());
     }
 
 }
