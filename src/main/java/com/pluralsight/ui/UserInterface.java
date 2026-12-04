@@ -13,8 +13,13 @@ public class UserInterface {
     // method to display Home Screen
     public void displayHomeScreen() {
         while (true) {//keep looping until user chooses 0
-            System.out.println("\n===== Welcome to Simba sandwich shop ======");//print UI message
-            System.out.println("\n===========   Where you rule  =============");
+            //print UI welcome banner
+            System.out.println("""
+
+                ╔══════════════════════════════════════╗
+                ║    Welcome to Simba Sandwich Shop    ║
+                ║            Where you rule            ║
+                ╚══════════════════════════════════════╝""");
             System.out.println("1) New Order");
             System.out.println("0) Exit");//message to prompt user
 
@@ -137,7 +142,7 @@ public class UserInterface {
             return false;
         }
 
-        System.out.println("\n===== Checkout =====");//message to let user know
+        System.out.println("\n========== Checkout ==========");//message to let user know
         System.out.println(currentOrder.getReceiptText());//print the receipt
         System.out.println("1) Confirm");//use prompts to have user confirm or cancel order
         System.out.println("0) Cancel");
