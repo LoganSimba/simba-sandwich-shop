@@ -48,4 +48,17 @@ class SandwichTest {
         assertEquals(7.00, sandwich.getPrice());
     }
 
+    @Test//method test sandwich price with premium topping with extra meat and cheese
+    void getPrice_eightInchWithExtraMeatAndCheese() {
+        //arrange
+        Sandwich sandwich = new Sandwich(8, "Wheat");
+        //act
+        sandwich.addTopping(new Meat("Bacon", true));// (1.00 + 0.50) x 2 = 3.00
+        sandwich.addTopping(new Cheese("Cheddar", false)); // 0.75 x 2 = 1.50
+        sandwich.addTopping(new RegularTopping("Lettuce", false)); // 0
+
+        // 7.00 + 3.00 + 1.50 = 11.50
+        assertEquals(11.50, sandwich.getPrice(), 0.001);
+    }
+
 }
