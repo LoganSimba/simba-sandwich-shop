@@ -59,6 +59,19 @@ class SandwichTest {
 
         // 7.00 + 3.00 + 1.50 = 11.50
         assertEquals(11.50, sandwich.getPrice());
+
+    }
+
+    @Test//method to test 12 inch sandwich with extra meat and extra cheese
+    void getPrice_twelveInchWithExtraMeatAndExtraCheese() {
+        //arrange
+        Sandwich sandwich = new Sandwich(12, "Rye");
+        //act
+        sandwich.addTopping(new Meat("Steak", true));// (1.00 + 0.50) x 3 = 4.50
+        sandwich.addTopping(new Cheese("Swiss", true));// (0.75 + 0.30) x 3 = 3.15
+
+        // 8.50 + 4.50 + 3.15 = 16.15
+        assertEquals(16.15, sandwich.getPrice(), 0.001);
     }
 
 }
