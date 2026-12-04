@@ -18,4 +18,13 @@ class SandwichTest {
         //assert
         assertEquals(5.50, price);
     }
+    @Test
+    void getBreadPrice_eightInch_returns700() {
+        //arrange
+        Sandwich sandwich = new Sandwich(8, "Wheat");
+        // act
+        double price = sandwich.getBreadPrice();
+        //assert
+        assertEquals(7.00, price);
+    }
 }
