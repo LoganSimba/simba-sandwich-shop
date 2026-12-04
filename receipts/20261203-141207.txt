@@ -1,0 +1,8 @@
+========== SIMBA-SANDWICH ==========
+Order placed: 12/03/2026 02:12 PM
+--------------------------------
+Philly Cheese Steak: 8" White Sandwich (Toasted) - $11.50
+    Toppings: American, Mayo, Steak (extra)
+--------------------------------
+TOTAL: $11.50
+================================

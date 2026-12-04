@@ -1,0 +1,10 @@
+========== SIMBA-SANDWICH ==========
+Order placed: 12/03/2026 02:35 PM
+--------------------------------
+Philly Cheese Steak: 8" White Sandwich - $15.60
+    Toppings: Steak, American, Peppers, Mayo, Steak (extra), Swiss (extra)
+Large Cola Drink - $3.00
+BBQ Chips - $1.50
+--------------------------------
+TOTAL: $20.10
+================================
